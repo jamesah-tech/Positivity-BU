@@ -1,5 +1,7 @@
-/* Colors: edit these to restyle the whole site */
-:root{--ink:#1c1b3a;--lilac:#dcd5ff;--mint:#bfead5;--sun:#ffd84d;--white:#fff;
+/* Colors: edit these to restyle the whole site.
+   BU red, white, light pink, and blue. (Class names "mint" and "sun" in the HTML are
+   leftovers from the first version: mint = blue boxes, sun = red boxes.) */
+:root{--ink:#14213d;--lilac:#fde2e4;--mint:#cfe2f7;--sun:#cc0000;--white:#fff;
 --display:"Bricolage Grotesque",Georgia,sans-serif;--body:"DM Sans",system-ui,sans-serif}
 *{box-sizing:border-box;margin:0}
 body{font-family:var(--body);font-size:1.05rem;line-height:1.6;color:var(--ink);background:var(--lilac)}
@@ -18,10 +20,10 @@ nav strong{font-family:var(--display);font-size:1.2rem}
 nav a{text-decoration:none;font-weight:500;margin-left:1.1rem;padding-bottom:2px}
 nav a:hover,nav a[aria-current]{border-bottom:3px solid var(--ink)}
 
-.btn{display:inline-block;font:inherit;font-weight:500;font-size:1.05rem;padding:.8rem 1.5rem;border:2px solid var(--ink);border-radius:14px;background:var(--sun);color:var(--ink);cursor:pointer;text-decoration:none;box-shadow:4px 4px 0 var(--ink)}
+.btn{display:inline-block;font:inherit;font-weight:500;font-size:1.05rem;padding:.8rem 1.5rem;border:2px solid var(--ink);border-radius:14px;background:var(--sun);color:#fff;cursor:pointer;text-decoration:none;box-shadow:4px 4px 0 var(--ink)}
 .btn:hover{transform:translate(-1px,-1px);box-shadow:6px 6px 0 var(--ink)}
 .box{background:var(--white);border:3px solid var(--ink);border-radius:18px;padding:1.5rem}
-.box.mint{background:var(--mint)}.box.sun{background:var(--sun)}
+.box.mint{background:var(--mint)}.box.sun{background:var(--sun);color:#fff}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.25rem}
 
 .hero-photo{border:3px solid var(--ink);border-radius:22px;box-shadow:8px 8px 0 var(--ink);transform:rotate(2deg);background:var(--mint);aspect-ratio:4/3;width:100%;object-fit:cover}
@@ -35,7 +37,7 @@ nav a:hover,nav a[aria-current]{border-bottom:3px solid var(--ink)}
 .gallery img.missing{visibility:hidden;height:180px}
 
 /* affirmation */
-.daily{background:var(--sun);border-block:3px solid var(--ink);text-align:center}
+.daily{background:var(--sun);color:#fff;border-block:3px solid var(--ink);text-align:center}
 .daily blockquote{font-family:var(--display);font-weight:800;font-size:clamp(1.8rem,5vw,3rem);max-width:22ch;margin:0 auto;line-height:1.1}
 .res li{margin-top:.5rem;list-style:none}
 .res h3{margin-bottom:.4rem}
@@ -47,7 +49,7 @@ nav a:hover,nav a[aria-current]{border-bottom:3px solid var(--ink)}
 .notes{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:1rem}
 .note{background:var(--white);border:3px solid var(--ink);border-radius:6px 20px 6px 20px;padding:1.1rem 1.2rem;font-weight:500;overflow-wrap:anywhere}
 .note:nth-child(3n+2){background:var(--mint);border-radius:20px 6px 20px 6px}
-.note:nth-child(3n){background:var(--sun)}
+.note:nth-child(3n){background:var(--sun);color:#fff}
 .small{font-size:.95rem}
 
 .links{display:grid;gap:1.25rem}
