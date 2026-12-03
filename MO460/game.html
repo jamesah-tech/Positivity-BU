@@ -1,0 +1,131 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<title>Play | Words That Matter</title>
+<style>
+  .game{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;padding:1rem 0 3rem}
+  .levels{display:flex;gap:.5rem;flex-wrap:wrap;margin:1.25rem 0 .5rem}
+  .levels button{font:inherit;font-weight:500;padding:.5rem 1.1rem;border-radius:999px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+  .levels button[aria-pressed="true"]{background:var(--ink);color:#fff}
+  .desc{min-height:3rem;margin-bottom:1.25rem}
+  .actions{display:flex;gap:.75rem;flex-wrap:wrap;align-items:center}
+  .count{font-weight:500;margin-left:.25rem}
+  .stage{perspective:1000px}
+  .card{position:relative;width:100%;max-width:340px;aspect-ratio:3/4;margin:0 auto;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,.9,.3,1);transform:rotate(-3deg);cursor:pointer}
+  .card.flipped{transform:rotate(2deg) rotateY(180deg)}
+  .face{position:absolute;inset:0;border:3px solid var(--ink);border-radius:22px;backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center;padding:1.75rem;box-shadow:8px 8px 0 var(--ink)}
+  .front{background:var(--sun);color:#fff;align-items:center;text-align:center;font-family:var(--display);font-size:2.2rem;font-weight:800;line-height:1.05}
+  .front small{font-family:var(--body);font-size:1rem;font-weight:500;margin-top:.8rem}
+  .back{background:var(--white);transform:rotateY(180deg)}
+  .back .tag{font-weight:500;font-size:.95rem;background:var(--mint);align-self:flex-start;padding:.2rem .8rem;border-radius:999px;margin-bottom:1.25rem}
+  .back p{font-family:var(--display);font-size:clamp(1.4rem,3.6vw,1.85rem);font-weight:500;line-height:1.2}
+  .rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.25rem}
+  @media(max-width:760px){.game{grid-template-columns:1fr}}
+  @media(prefers-reduced-motion:reduce){.card{transition:none}}
+</style></head><body>
+<nav aria-label="Main"><strong>Words That Matter</strong><div><a href="index.html">About us</a><a href="gallery.html">Gallery</a><a href="game.html" aria-current="page">Play</a><a href="affirmations.html">Affirmations</a><a href="links.html">Find us</a></div></nav>
+
+<main class="wrap">
+<section class="game">
+  <div>
+    <h1>Draw a card.</h1>
+    <p class="lead">Play with a friend or someone new. Read each card out loud and take turns answering.</p>
+    <div class="levels" role="group" aria-label="Choose a level">
+      <button aria-pressed="true" data-level="0">Level 1: Warm-up</button>
+      <button aria-pressed="false" data-level="1">Level 2: Go deeper</button>
+      <button aria-pressed="false" data-level="2">Level 3: Affirm</button>
+    </div>
+    <p class="desc" id="desc"></p>
+    <div class="actions">
+      <button class="btn" id="draw">Draw a card</button>
+      <span class="count" id="count" aria-live="polite"></span>
+    </div>
+  </div>
+  <div class="stage">
+    <div class="card" id="card" role="button" tabindex="0" aria-label="Card. Press to draw the next one.">
+      <div class="face front"><span>Tap to draw</span><small id="frontLevel">Warm-up</small></div>
+      <div class="face back"><span class="tag" id="tag">Warm-up</span><p id="prompt" aria-live="polite"></p></div>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="rh"><h2 id="rh">How to play</h2>
+<div class="rules">
+  <div class="box"><h3>1. Pick a level</h3><p>Start with Warm-up. Move on when you both feel ready.</p></div>
+  <div class="box mint"><h3>2. Take turns</h3><p>Draw a card, read it aloud, and both of you answer. Listen without interrupting.</p></div>
+  <div class="box sun"><h3>3. Skip any time</h3><p>You never have to answer a card. Just draw another one.</p></div>
+</div>
+<p class="small" style="margin-top:1rem">Feeling like you need more than a game? Our <a href="affirmations.html">support resources</a> are free for BU students.</p>
+</section>
+</main>
+
+<footer><div class="wrap"><p>Made by [Group Name] for MO460 at Questrom School of Business, Boston University. Inspired by the conversation card game from We’re Not Really Strangers. Card prompts and text on this site are our own.</p></div></footer>
+
+<script>
+  // Edit or add cards here. Keep each one in quotes and end it with a comma.
+  const levels = [
+    { name: "Warm-up", desc: "Easy, light questions to get comfortable.", cards: [
+      "What is something small that made you smile this week?",
+      "What song would you play if you could only share one?",
+      "Where on campus do you feel most like yourself?",
+      "What is a skill you wish you had more time to practice?",
+      "What was the best meal you’ve had since coming to BU?",
+      "What is your go-to study spot, and why?",
+      "If you could be great at any hobby overnight, what would it be?",
+      "What is a small thing that always improves your day?",
+      "What show or book could you talk about for an hour?",
+      "What is one thing on your list for this semester that you’re excited about?"
+    ]},
+    { name: "Go deeper", desc: "Thoughtful questions. Share as much as you like.", cards: [
+      "What is something you’re proud of that you rarely talk about?",
+      "When did you last feel really supported? What happened?",
+      "What is one thing you’re still figuring out?",
+      "What would you tell your first-day-of-college self?",
+      "What does a good day look like for you right now?",
+      "Who taught you something important, and what was it?",
+      "What is something you used to worry about that doesn’t matter now?",
+      "What is a risk you’re glad you took?",
+      "What makes you feel most understood by other people?",
+      "What is one thing you wish people asked you more often?"
+    ]},
+    { name: "Affirm", desc: "Say something kind to your partner.", cards: [
+      "Tell your partner one thing you noticed about them in the last ten minutes.",
+      "Finish this out loud: “One thing that makes you easy to talk to is…”",
+      "Name a strength you think your partner doesn’t give themselves credit for.",
+      "Tell your partner what you’d like them to remember on a hard day.",
+      "Thank your partner for one thing they said today.",
+      "Tell your partner something you admire about how they spend their time.",
+      "Share one thing you hope for your partner this semester.",
+      "Say one thing you’d like to hear from someone, and say it to your partner.",
+      "Tell your partner what kind of friend you think they would be.",
+      "Give your partner a compliment that isn’t about how they look."
+    ]}
+  ];
+
+  const card = document.getElementById("card"), prompt = document.getElementById("prompt"),
+        tag = document.getElementById("tag"), count = document.getElementById("count"),
+        desc = document.getElementById("desc"), frontLevel = document.getElementById("frontLevel");
+  let level = 0, deck = [], pos = 0, busy = false;
+
+  function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+  function newDeck() { deck = shuffle(levels[level].cards); pos = 0; }
+  function setLevel(n) {
+    level = n; newDeck();
+    document.querySelectorAll(".levels button").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.level === n)));
+    desc.textContent = levels[n].desc; frontLevel.textContent = levels[n].name; count.textContent = "";
+    card.classList.remove("flipped");
+  }
+  function draw() {
+    if (busy) return; busy = true;
+    if (pos >= deck.length) newDeck();   // all cards seen: reshuffle
+    const text = deck[pos++];
+    const show = () => { prompt.textContent = text; tag.textContent = levels[level].name; count.textContent = "Card " + pos + " of " + deck.length; card.classList.add("flipped"); setTimeout(() => busy = false, 400); };
+    if (card.classList.contains("flipped")) { card.classList.remove("flipped"); setTimeout(show, 350); } else { show(); }
+  }
+  document.getElementById("draw").addEventListener("click", draw);
+  card.addEventListener("click", draw);
+  card.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); draw(); } });
+  document.querySelectorAll(".levels button").forEach(b => b.addEventListener("click", () => setLevel(+b.dataset.level)));
+  setLevel(0);
+</script>
+</body></html>
